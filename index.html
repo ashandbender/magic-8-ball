@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="color-scheme" content="dark only">
+<title>Magic 8-Ball</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Early devicemotion backup, registered before the main script loads,
+  // so a motion event during load is not missed. The latest event is
+  // buffered; app.js drains it on start and then receives live events
+  // through window.__onDeviceMotion.
+  window.__motionBuf = null;
+  window.addEventListener('devicemotion', function (e) {
+    var a = e.accelerationIncludingGravity;
+    if (!a) return;
+    window.__motionBuf = { x: a.x, y: a.y, z: a.z, t: Date.now() };
+    if (typeof window.__onDeviceMotion === 'function') window.__onDeviceMotion(window.__motionBuf);
+  }, true);
+</script>
+</head>
+<body>
+<main id="stage">
+  <div class="aura" aria-hidden="true"></div>
+  <span class="spark" style="left:70px;top:150px;width:5px;height:5px" aria-hidden="true"></span>
+  <span class="spark" style="left:404px;top:138px;width:4px;height:4px" aria-hidden="true"></span>
+  <span class="spark" style="left:62px;top:330px;width:5px;height:5px" aria-hidden="true"></span>
+  <span class="spark" style="left:414px;top:318px;width:4px;height:4px" aria-hidden="true"></span>
+
+  <div class="top-slot">
+    <button id="startBtn" type="button">▶ Start Sensors — tap to wake</button>
+    <div id="prompt" aria-hidden="true">SHAKE ME, MEATBAG</div>
+  </div>
+
+  <div id="ball" class="ball" role="button" tabindex="0"
+       aria-label="Magic 8-Ball. Shake the Charm or tap the ball for an answer.">
+    <div class="shine" aria-hidden="true"></div>
+    <div class="window">
+      <div class="window-clip" aria-hidden="true"><div class="triangle"></div></div>
+      <div id="eight" aria-hidden="true">8</div>
+      <div id="answer" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="hint-left">Shake it<br>or tap the ball</div>
+  <div class="version">v1</div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

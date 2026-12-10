@@ -1,0 +1,237 @@
+/* Magic 8-Ball — dark-only, true black, Charm-first. */
+:root { color-scheme: dark only; }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+  color: #f2f4f8;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#stage {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 480px;
+  height: 480px;
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: center center;
+  background: #000;
+  overflow: hidden;
+}
+
+/* Faint blue aura behind the ball; corners stay true black. */
+.aura {
+  position: absolute;
+  left: 40px;
+  top: 96px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(38, 64, 180, .34) 0%, rgba(20, 32, 96, .16) 45%, transparent 70%);
+}
+
+.spark {
+  position: absolute;
+  background: #cdd9ff;
+  opacity: .55;
+  border-radius: 50%;
+}
+
+/* Top slot: Start Sensors button first, prompt once sensors are live. */
+.top-slot {
+  position: absolute;
+  left: 48px;
+  right: 48px;
+  top: 66px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#startBtn {
+  width: 100%;
+  height: 56px;
+  border: none;
+  border-radius: 28px;
+  background: #f5b84c;
+  color: #141005;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(245, 184, 76, .28);
+}
+
+#startBtn:active { transform: scale(.98); }
+
+#prompt {
+  display: none;
+  color: #f5b84c;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-align: center;
+}
+
+body.live #startBtn { display: none; }
+body.live #prompt { display: block; }
+
+/* The ball. */
+.ball {
+  position: absolute;
+  left: 88px;
+  top: 124px;
+  width: 304px;
+  height: 304px;
+  border-radius: 50%;
+  border: 2px solid rgba(190, 205, 240, .14);
+  background: radial-gradient(circle at 32% 26%, #4a505e 0%, #23262e 34%, #0c0d10 62%, #050506 100%);
+  box-shadow:
+    inset -18px -24px 44px rgba(0, 0, 0, .85),
+    inset 10px 14px 30px rgba(255, 255, 255, .10),
+    0 18px 44px rgba(0, 0, 0, .9);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ball:focus { outline: 4px solid #f5b84c; outline-offset: 4px; }
+
+.ball.wobble { animation: wobble .62s ease; }
+
+@keyframes wobble {
+  0%   { transform: rotate(0) translate(0, 0); }
+  18%  { transform: rotate(-7deg) translate(-12px, 4px); }
+  38%  { transform: rotate(6deg) translate(11px, -5px); }
+  58%  { transform: rotate(-4deg) translate(-7px, 2px); }
+  78%  { transform: rotate(2.5deg) translate(4px, -2px); }
+  100% { transform: rotate(0) translate(0, 0); }
+}
+
+.shine {
+  position: absolute;
+  left: 44px;
+  top: 26px;
+  width: 104px;
+  height: 58px;
+  border-radius: 50%;
+  transform: rotate(-24deg);
+  background: radial-gradient(ellipse, rgba(255, 255, 255, .34) 0%, transparent 70%);
+}
+
+/* The window. */
+.window {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 208px;
+  height: 208px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #1b2c8f 0%, #101d6b 52%, #060a33 100%);
+  box-shadow:
+    inset 0 10px 26px rgba(0, 0, 0, .75),
+    inset 0 -6px 18px rgba(90, 130, 255, .25),
+    0 0 0 3px rgba(160, 180, 235, .20);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* No overflow clip: with the spec's font sizes and 30px padding, the
+     longest words of some answers are wider than the window's chord near
+     its top and bottom. Clipping would cut letters off; letting the text
+     spill a little onto the near-black ball keeps every answer readable. */
+  overflow: visible;
+}
+
+/* The triangle is clipped to the window's circle; the answer text is
+   not (see .window's overflow note) — the two need separate clipping. */
+.window-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* Faint classic die triangle behind the answer text. */
+.triangle {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 74px solid transparent;
+  border-right: 74px solid transparent;
+  border-bottom: 128px solid rgba(120, 160, 255, .14);
+}
+
+#eight {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  font-size: 104px;
+  font-weight: 800;
+  color: #eef1f7;
+  line-height: 1;
+  transition: opacity .25s ease;
+}
+
+#eight.dim { opacity: .25; }
+#eight.hidden { opacity: 0; }
+
+#answer {
+  position: relative;
+  z-index: 2;
+  display: none;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 30px;
+  color: #dbe7ff;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: .02em;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+#answer.visible {
+  display: block;
+  animation: answerIn .3s ease both;
+}
+
+@keyframes answerIn {
+  from { opacity: 0; transform: scale(.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Bottom text. */
+.hint-left, .version {
+  position: absolute;
+  bottom: 50px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  line-height: 1.5;
+  color: #9aa5b8;
+}
+
+.hint-left { left: 52px; }
+.version { right: 52px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ball.wobble { animation: none; }
+  #eight { transition: none; }
+  #answer.visible { animation: none; }
+}
