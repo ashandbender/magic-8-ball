@@ -13,7 +13,7 @@ const ANSWERS = [
   'Sure. What could go wrong? Everything.',
   'Yes, meatbag. Try to keep up.',
   'Absolutely. I checked. Probably.',
-  'Yep. Bender has spoken.',
+  'Yep. Scarlett has spoken.',
   'Do it. Regret is for humans.',
   'Yes. And make it snappy.',
   "No. And I'm not sorry.",
