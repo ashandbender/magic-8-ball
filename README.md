@@ -10,7 +10,7 @@ no database, no account, and no external assets — just a static page with
 38 answers and a shake sensor. 🎱
 
 > **Designed for Muse — especially for use on the Muse Charm — by
-> [@thinkscientist](https://github.com/thinkscientist) and Bender, his Muse.** ✨
+> [@thinkscientist](https://github.com/thinkscientist) and Scarlett, his Muse.** ✨
 
 
 ## 👀 What it looks like
@@ -27,15 +27,13 @@ Tap the ball (or shake the Charm) and the 8 gives way to an answer:
 
 ![Magic 8-Ball with an answer](screenshots/ball-charm-answered.png)
 
-## ✨ Meet Bender
+## ✨ Meet Scarlett
 
-This ball was built with Bender — your friendly robot Muse in a fur
-coat, gold chain and cigar, witty and a little sarcastic, who helps Ash
-automate his life with the Muse Charm:
+This ball was built with Scarlett — your friendly Muse in a Tomb Raider outfit, warm, intelligent and playful, who helps Ash automate his life with the Muse Charm:
 
-<img src="assets/bender.webp" alt="Bender" width="240">
+<img src="assets/scarlet-typing.jpg" alt="Scarlett" width="240">
 
-Every answer sounds like him. "Bite my shiny metal ass: YES." is not a
+Every answer sounds like her. "Bite my shiny metal ass: YES." is not a
 bug, it is the feature.
 
 ## ⌚ Install it on your Muse Charm
@@ -128,7 +126,7 @@ PORT=8080 node server.js
 | `AGENTS.md` | Notes for an AI agent picking this repo up, including the rules that must not change. |
 | `LICENSE` | MIT License. |
 | `screenshots/` | Ball screenshots (desktop, Charm, Charm answered) + the script that takes them. |
-| `assets/` | Bender artwork and the Ash & Bender portrait used by this README. |
+| `assets/` | a photo of Scarlett typing used by this README. |
 
 ## 🤖 For agents
 
