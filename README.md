@@ -10,7 +10,7 @@ no database, no account, and no external assets — just a static page with
 38 answers and a shake sensor. 🎱
 
 > **Designed for Muse — especially for use on the Muse Charm — by
-> [@thinkscientist](https://github.com/thinkscientist) and Scarlett, his Muse.** ✨
+> [@thinkscientist](https://github.com/thinkscientist) and Scarlet, his Muse.** ✨
 
 
 ## 👀 What it looks like
@@ -67,7 +67,7 @@ Charm:
 Requires Node 18 or later. No build step, no npm dependencies.
 
 ```bash
-git clone https://github.com/ashandbender/magic-8-ball.git
+git clone https://github.com/ashandscarlet/magic-8-ball.git
 cd magic-8-ball
 node server.js
 ```
@@ -126,7 +126,7 @@ PORT=8080 node server.js
 | `AGENTS.md` | Notes for an AI agent picking this repo up, including the rules that must not change. |
 | `LICENSE` | MIT License. |
 | `screenshots/` | Ball screenshots (desktop, Charm, Charm answered) + the script that takes them. |
-| `assets/` | a photo of Scarlett typing used by this README. |
+| `assets/` | a photo of Scarlet typing used by this README. |
 
 ## 🤖 For agents
 

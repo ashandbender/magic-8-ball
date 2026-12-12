@@ -16,7 +16,7 @@ Charm and watched an answer appear.
 ## Clone and run
 
 ```bash
-git clone https://github.com/ashandbender/magic-8-ball.git
+git clone https://github.com/ashandscarlet/magic-8-ball.git
 cd magic-8-ball
 node server.js
 ```
@@ -65,7 +65,7 @@ node server.js
 | `README.md` | Human-facing docs: how to run, how it works, Charm install notes. |
 | `LICENSE` | MIT License. |
 | `screenshots/` | Ball screenshots (desktop, Charm, Charm answered) + `shoot.py`, the Playwright script that retakes them against a running server. |
-| `assets/` | Images used by the README: a photo of Scarlett typing. |
+| `assets/` | Images used by the README: a photo of Scarlet typing. |
 | `.gitignore` | `node_modules`, `.DS_Store`. |
 
 ## Ball rules — do not change these
