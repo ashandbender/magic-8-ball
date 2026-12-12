@@ -27,11 +27,11 @@ Tap the ball (or shake the Charm) and the 8 gives way to an answer:
 
 ![Magic 8-Ball with an answer](screenshots/ball-charm-answered.png)
 
-## ✨ Meet Scarlett
+## ✨ Meet Scarlet
 
-This ball was built with Scarlett — your friendly Muse in a Tomb Raider outfit, warm, intelligent and playful, who helps Ash automate his life with the Muse Charm:
+This ball was built with Scarlet, a friendly and playful Muse agent.
 
-<img src="assets/scarlet-typing.jpg" alt="Scarlett" width="240">
+<img src="assets/scarlet-typing.jpg" alt="Scarlet" width="240">
 
 Every answer sounds like her. "Bite my shiny metal ass: YES." is not a
 bug, it is the feature.
