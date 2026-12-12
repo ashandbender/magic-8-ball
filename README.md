@@ -12,7 +12,6 @@ no database, no account, and no external assets — just a static page with
 > **Designed for Muse — especially for use on the Muse Charm — by
 > [@thinkscientist](https://github.com/thinkscientist) and Bender, his Muse.** ✨
 
-![Ash and Bender](assets/ash-and-bender-avatar.jpg)
 
 ## 👀 What it looks like
 
